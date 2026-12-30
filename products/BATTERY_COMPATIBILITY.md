@@ -6,12 +6,12 @@ This matrix defines which power stations (Main Units) can accept which Extra Bat
 
 | Extra Battery Model | Capacity | Chemistry | **DELTA 2** | **DELTA 2 Max** | **DELTA Max (1600)** | **DELTA Max (2000)** | **DELTA Pro** | **DELTA Pro 3** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **DELTA 2 EB** | 1024 Wh | LFP | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **DELTA 2 EB** | 1024 Wh | LFP | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
 | **DELTA 2 Max EB**| 2048 Wh | LFP | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ |
 | **DELTA Max EB** | 2016 Wh | NCM | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | **DELTA Pro EB** | 3600 Wh | LFP | ❌ | ❌ | ❌ | ❌ | ✅ | ✅¹ |
 | **DELTA Pro 3 EB**| 4096 Wh | LFP | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
-| **DELTA 3 (All) EB**| 1024/2048Wh| LFP | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| **DELTA 3 (All) EB**| 1024/2048Wh| LFP | ✅² | ✅² | ❌ | ❌ | ❌ | ❌ |
 | **DELTA 3 Ultra EB**| 3072 Wh | LFP | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **BLADE EB** | 1024 Wh | LFP | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **WAVE 3 EB** | 1024 Wh | LFP | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -24,12 +24,12 @@ The RIVER series is mostly standalone. Only specific models support expansion vi
 | :--- | :---: | :--- | :--- |
 | **RIVER EB Module** | 288 Wh | RIVER (Original) | Bolt-on (Internal Bus) |
 | **RIVER Pro EB** | 720 Wh | RIVER Pro (Original)| Proprietary External Cable |
-| **RIVER 3 Max EB** | 245 Wh | RIVER 3 Plus | Proprietary External Cable |
+| **RIVER 3 Plus EB (EB300 / EB600)** | 286 / 572 Wh | RIVER 3 Plus | Bottom Pogo-Pin Stack |
 
 > **Note**: The **RIVER mini** and **RIVER 2** series (2, Max, Pro) have **NO** extra battery ports. They are designed as fixed-capacity units.
 
 ¹ *Requires the DELTA Pro to DELTA Pro 3 Adapter cable.*
-² *Requires the multi-step adapter chain (see below).*
+² *Standard 2-pin XT150 DELTA 3 EB plugs in directly, but the **DELTA 3 Max Plus EB (4-pin)** does **not** plug natively into DELTA 2 / DELTA 2 Max — it requires the ~$250+ multi-step adapter chain (see below and [Delta 3 Incompatibility Trap](../hardware/DELTA3_MAX_PLUS_TRAP.md)).*
 *   ***Important Note on DELTA Max 1600***: Newer LFP-based batteries (Delta 2 EB, Delta 2 Max EB) are generally **incompatible** with the 1600W model due to firmware limitations and high discharge risks (The 1C Rule).
 
 ---
@@ -71,7 +71,7 @@ The RIVER series is mostly standalone. Only specific models support expansion vi
 
 ## 🔌 Cross-Generation Adapter Chain
 
-Connecting a **Pro-tier** battery (Delta Pro / Delta Pro 3 EB) to a **Standard-tier** station (Delta 2 / Delta 2 Max / Delta 3 Plus / Delta 3 Max) is possible but requires a specific chain of adapters because of the different physical connectors (4-pin vs XT150).
+Connecting a **Pro-tier** or **4-pin** battery (Delta Pro / Delta Pro 3 EB / Delta 3 Max Plus EB) to a **Standard-tier** 2-pin XT150 station (Delta 2 / Delta 2 Max / Delta 3 / Delta 3 Plus) is possible, but requires a specific ~$250+ chain of adapters because of the different physical connectors (4-pin vs XT150). See [Delta 3 Incompatibility Trap](../hardware/DELTA3_MAX_PLUS_TRAP.md) for the exact breakdown.
 
 ### The "Bridge" Sequence:
 ![Pro 3 EB to Delta 3 Chain](img/pro3_eb_to_delta3_chain.jpg)

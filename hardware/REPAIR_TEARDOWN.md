@@ -2,7 +2,7 @@
 
 This document compiles technical information from community teardowns, Reddit user reports, and repair attempts.
 
-> [!DANGER]
+> [!CAUTION]
 > **HIGH VOLTAGE**: Opening an EcoFlow unit exposes you to lethal 220V/110V AC and high-amperage DC. Capacitors can hold charge for hours. This information is for educational purposes only.
 
 ## 🧱 PowerStream / STREAM series Microinverter Failures
@@ -60,8 +60,8 @@ If the unit smelled like smoke and died after plugging into 220V:
 Parts identified in various teardowns (River/Delta series).
 
 ### Connectors
-*   **XT150**: High current battery interconnects.
-*   **XT60i**: Solar input (The extra pin is for "Smart Generator" detection).
+*   **XT150**: High current battery interconnects (and Smart Generator port).
+*   **XT60i**: Solar / DC input — the extra center sense pin detects **Solar MPPT (high current) vs. Car/Alternator (8A limit)** *(Smart Generator uses the XT150 / Infinity port, not XT60i)*.
 
 ### Chips & FETs (Verified Part Numbers)
 *   **Main MCU**: GigaDevice `GD32F303RCT6A` (ARM Cortex-M4) - Logic/Controller.
@@ -79,6 +79,18 @@ Parts identified in various teardowns (River/Delta series).
 ### Board Reference Numbers
 *   **Delta Pro BMS**: `MR500-UV-BMS-V1.0.3`.
 *   **River 2 Max PD**: `MR610-UV-PD-V1.0.3`.
+*   **Delta Max 1600**: `MR310-DELTA MAX-PD` (`GD32F105`), `MR310-INV-F303` (`GD32F303RCT6`), `MR310-BMS-F305` (`GD32F305RBT6` / `GD32C103RBT6` on `MR310-UV-BMS-V2.0.3`), `MR310-MPPT-F103` (`GD32F103`).
+*   **Delta 2 (`EFD330`)**: `MR330-UV-BMS-V1.0.3`, `MR330-PSDR-V1.0.2`, `MR330-INV` (`GD32F303CCT6`), `MR330_MPPT` (`GD32F303RCT6`).
+
+---
+
+## 🔬 Firmware, Standby Drain & Cell Recovery Highlights
+Full memory maps, register dumps, and patch addresses are documented in **[BMS Firmware Reverse Engineering](./BMS_FIRMWARE_RE.md)**:
+
+*   **Delta Max 1600 4-MCU Architecture & `ucProbe` Debug Shell**: Four independent GD32 MCUs communicate over the **`AA02`** UART protocol (CRC16 Modbus + XOR payload). The inverter board (`MR310-INV-F303`) exposes a Percepio **`ucProbe`** telemetry interface and interactive shell on **`DRV_UART0`** (unlocked by setting `param_item_en_shell = 1`, with commands `help`, `list_links`, `list_action`).
+*   **10–30 mA Vampire Standby Drain & Permanent Fault Lockouts**: Delta Max has no physical HV pack disconnect; the standby buck stage (**`Q34` → `MP9487`**) continuously draws **10–30 mA** across the 51V pack. Prolonged storage at `0%` SoC can pull NCM cells below `1.5V`, causing dendrite shorts or triggering one of the 10 Permanent Fault lockouts in BMS `FUN_08008af8` (e.g., `min_cell <= 2000 mV` for 10s). A `2A / 100V DC` standby kill-switch + fused `XT30` service port prevents deep-storage bricks.
+*   **14S Cell Imbalance Multimeter Recovery**: When a Delta Max 1600 trips `UVP` and powers off seconds after boot (preventing Wi-Fi/cloud cell reporting), measure each group across the **15-pin balance header** (Pins `1–2` = Cell 1 ... `14–15` = Cell 14). If the lagging group is still `≥ 2.5–3.0V`, charge it gently to `~4.05V` directly at the balance header with a current-limited bench PSU or `TP4056`, then add a Wi-Fi active balancer (`JK` / `NEEY`).
+*   **Delta 2 / Delta 3 SWD Debug Pinouts**: Gen-2 and Gen-3 GD32 control boards (such as Delta 2 `MR330-UV-BMS-V1.0.3` and `MR330-PSDR-V1.0.2`, as well as Delta 3 Plus `GD32F303` boards) expose standard 4-pin **SWD** pads (**`3V3` / `SWDIO` / `SWCLK` / `GND`**) alongside UART pads for **ST-Link V2** readout (*Connect Under Reset*, checking `RDP` status first).
 
 ### Structure & Modules
 *   **Potting (The "Goo")**: Most newer units (PowerStream, River 2) use heavy silicone potting for vibration and moisture resistance. 

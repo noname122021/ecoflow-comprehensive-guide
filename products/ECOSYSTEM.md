@@ -29,10 +29,10 @@ A stackable home battery system with an integrated grid-tied inverter.
 
 <img src="img/stream_ultra.jpg" width="450" alt="EcoFlow STREAM Ultra">
 
-### STREAM Microinverter
+### STREAM Microinverter (Standard & Pro)
 Next-gen standalone microinverter for use with existing rigid/flexible panels.
-*   **PV Input**: 1200W Max (3x MPPT | 16-60V).
-*   **AC Output**: 800W (Standard) / 600W (Software Limited).
+*   **PV Input**: 1200W Max (Standard, 3x MPPT | 16-60V) / 2400W Max (Pro).
+*   **AC Output**: 800W (Standard, 600W Software Limited) / 1600W (Pro).
 *   **Cooling**: Upgraded thermal sink design (No more overheating issues from V1).
 *   **Durability**: IP67 (Full outdoor immersion protection).
 
@@ -49,7 +49,7 @@ Next-gen standalone microinverter for use with existing rigid/flexible panels.
 | Feature | PowerStream (V1) | STREAM Series (V2) |
 | :--- | :--- | :--- |
 | **System Type** | Microinverter only | Integrated (Ultra) or Pro Micro |
-| **Solar Max** | 800W | 1200W (Micro) / 2000W (Ultra) |
+| **Solar Max** | 800W | 1200W–2400W (Micro / Pro) / 2000W (Ultra) |
 | **MPPTs** | 2 | 3 (Micro) / 4 (Ultra) |
 | **IP Rating** | IP67 | IP67 (Micro) / IP65 (Ultra) |
 | **AI Control** | Basic App | OASIS AI (Predictive) |
@@ -63,7 +63,7 @@ Next-gen standalone microinverter for use with existing rigid/flexible panels.
 *   **Output**: 40V-60V (Targeting Delta 2/Max/Pro battery voltage).
 *   **Key Advantage**: Charges a Delta 2 Max in ~2.5 hours while driving (vs 8+ hours on cig lighter).
 *   **Tech**: GaN (Gallium Nitride) for compactness.
-*   **Reverse Charging**: Can maintaining vehicle battery from the Power Station (Jump Start/Trickle).
+*   **Reverse Charging**: Can maintain vehicle battery from the Power Station (Jump Start/Trickle).
 
 <img src="img/alternator_charger.png" width="400" alt="EcoFlow Alternator Charger">
 
@@ -187,4 +187,4 @@ EcoFlow uses the middle 3rd pin to detect the source.
 | **Delta Max 1600**| **Standard XT60** (2-pin) | **200W** | Stable charging. |
 | **Delta Max 1600**| **XT60i** (3-pin) | **FAIL** | **MPPT Cycle Loop**: The station tries to draw too much, fails, and restarts the MPPT every few seconds. |
 
-**Hack Tip**: If you are using an XT60i cable with an older unit like the **Delta Max 1600** and it kept rebooting, simply cover the middle pin with **tape** or use a simple 2-pin XT60 cable to force it into the stable 200W "Car Mode".
+**Hack Tip**: If you are using an XT60i cable with an older unit like the **Delta Max 1600** and it keeps rebooting, simply cover the middle pin with **tape** or use a simple 2-pin XT60 cable to force it into the stable 200W "Car Mode".

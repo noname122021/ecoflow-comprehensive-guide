@@ -1,6 +1,6 @@
 # EcoFlow Device Gallery
 
-This gallery contains the official product images for the devices covered in this guide.
+This curated visual gallery showcases selected product images, accessory hardware, and compatibility/pinout diagrams covered in this guide.
 
 ## 🟢 DELTA Series
 
@@ -48,6 +48,7 @@ This gallery contains the official product images for the devices covered in thi
 ### Polarity Adapter (AB-CONV-PLUG)
 <img src="img/polarity_adapter_top.png" width="350" alt="Adapter Top">
 <img src="img/polarity_adapter_bottom.webp" width="350" alt="Adapter Bottom">
+<img src="img/polarity_adapter_on_battery.jpg" width="450" alt="Polarity Adapter Mounted on LFP Battery">
 
 ---
 

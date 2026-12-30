@@ -30,7 +30,7 @@ Based on current community research, the 4-pin connector on the Delta 3 Max Plus
 *   **2 Small Signal Pins**: Used for the BMS handshake.
 
 ### The "Wake Up" Logic:
-1.  **Identity Check**: Just like the [LFP Adapter](teardowns/LFP_ADAPTER.md), these batteries require a signal to close the internal relay.
+1.  **Identity Check**: Just like the [LFP Adapter](../teardowns/LFP_ADAPTER.md), these batteries require a signal to close the internal relay.
 2.  **Activation**: Bridging the two signal pins (using a specific resistor or direct short, depending on the exact BMS version) allows the battery to output its 51.2V nominal voltage.
 3.  **Physical Adapter**: You will need to build/buy an **XT150 (2-pin)** to **4-pin proprietary** converter. Since EcoFlow doesn't sell one, users are modifying their existing cables.
 
@@ -49,8 +49,8 @@ Community experts (Linspyre/Ecoholics) have confirmed that while they don't fit 
     *   **Price:** ~$100 USD
 4.  **EcoFlow XT150 Cable** (Male/Male 2-pin)
     *   **Part Numbers:** 606523 / BTY9GPR
-    *   **Wire Gauge:** 14 AWG stranded copper (for 1-2m lengths)
-    *   **Current Rating:** 15A sustained
+    *   **Wire Gauge:** 8 AWG silicone copper (for 1-2m lengths)
+    *   **Current Rating:** 50–60A+ sustained
     *   **Available Lengths:** 0.4m, 1m, 2m
     *   **Price:** ~$30-50 USD depending on length
 5.  **Delta 3 Station** (Female 2-pin port)
@@ -66,7 +66,7 @@ Community experts (Linspyre/Ecoholics) have confirmed that while they don't fit 
 ## 🔋 The Charging Challenge (DIY Only)
 If you decide to go the **DIY route** (building your own cable instead of the $250 adapter chain):
 *   **Bidirectional failure**: While the Delta 3 can *take* power via a modified port, it usually refuses to *send* charging current back to the battery without a verified CAN bus handshake.
-*   **The Solution**: Use a standalone **48V (58.4V Peak) LiFePO4 AC Charger**. Connect this charger directly to your extra battery via your custom cable. 
+*   **The Solution**: Use a standalone **48V LiFePO4 AC Charger**. Although generic 16S LFP chargers often advertise a **58.4V peak** (3.65V/cell), EcoFlow 16S LFP packs (`ZMM100-BP2`, Delta 2/3) trip cell OVP around **57.6V** (3.60V/cell)—cap charging at **56.5–57.0V** to avoid BMS OVP trips. Connect this charger directly to your extra battery via your custom cable. 
 
 ---
 
@@ -82,5 +82,5 @@ Read these sections:
 2.  **[LFP Battery Adapter Teardown](../teardowns/LFP_ADAPTER.md)**: For the bridge logic (Pins 4-5) to wake up the battery.
 3.  **[Cables & Pinouts](CABLES.md)**: To identify terminals.
 
-**Final Advice for Ukraine Backout scenarios:**
+**Final Advice for Ukraine Blackout scenarios:**
 Do not return the battery if shipping is impossible. It is a high-quality LFP pack. You can treat it as a "dumb" 51.2V battery by tapping into the main terminals and using the activation hack, then feeding that power into your Delta 3's solar input (XT60) or its Extra Battery port via the resistor hack.

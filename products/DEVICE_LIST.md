@@ -13,7 +13,7 @@ The 3rd generation introduces **X-GaN** architectures and ultra-fast charging ac
 *   **DELTA Pro 3**: 4096 Wh | 4000W AC | 120V/240V | Flagship.
 *   **DELTA 3 Ultra / Ultra Plus**: 3072 Wh | 3600W AC | Scalable to 11kWh.
 *   **DELTA 3 Max / Max Plus**: 2048 Wh | 2400W-3000W AC | Scalable to 10kWh.
-*   **DELTA 3 Plus**: 1024 Wh | 1800W AC | 56-min 0-100% charge. 10ms UPS.
+*   **DELTA 3 Plus**: 1024 Wh | LFP | 1800W AC | 56-min 0-100% charge. 10ms UPS.
 *   **DELTA 3 / Classic**: 1024 Wh | 1800W AC | Entry-level 3rd gen.
 
 ### DELTA 2 Max (2023)
@@ -87,7 +87,8 @@ The RIVER series focuses on portability and "grab-and-go" power.
     *   **River 2**: 256 Wh (Entry). Cheap LFP.
     *   **River 2 Max**: 512 Wh. 60-min recharge. 500W AC output (1000W X-Boost).
     *   **River 2 Pro**: 768 Wh.
-*   **Key Feature**: Full switch to LFP battery (10+ year life). fast charging (~1 hour).
+*   **Key Feature**: Full switch to LFP battery (10+ year life). Fast charging (~1 hour).
+*   **Connectivity & EPS**: 2.4 GHz Wi-Fi + BLE only (no `EcoFlow_XXXX` Wi-Fi AP mode); ~30ms EPS switchover (compared to 10ms UPS on **RIVER 3** and **DELTA 3 Plus**).
 *   **Expansion**: Generally NO extra battery ports (unlike River 1). The "Pro" is standalone.
 
 ### RIVER mini (Standard / Wireless) (2022)
@@ -126,7 +127,7 @@ The RIVER series focuses on portability and "grab-and-go" power.
 *   **Status**: Flagship Home Solar Unit.
 *   **Capacity**: 1.92 kWh (Stackable up to 11.52 kWh).
 *   **Solar Max**: 2000W (4 MPPT).
-*   **AC Output**: 2300W (Grid-tied bypass).
+*   **AC Output**: 1200W Grid-tied / 2300W Bypass.
 
 ---
 
@@ -185,10 +186,18 @@ The RIVER series focuses on portability and "grab-and-go" power.
 | | Delta Max | NCM | ~800 | 2-3 Years |
 | | **Delta 2** | **LFP** | **3000+** | **10+ Years** |
 | | **Delta 2 Max** | **LFP** | **3000+** | **10+ Years** |
-| | **Delta Pro** | **LFP** | **3500+** | **10+ Years** |
+| | **Delta 3 / 3 Plus** | **LFP** | **4000+** | **10+ Years** |
+| | **Delta Pro / Pro 3** | **LFP** | **3500–4000+** | **10+ Years** |
 | **RIVER** | River (Original) | NCM | ~500-800 | 2 Years |
 | | **River 2 (All)**| **LFP** | **3000+** | **10+ Years** |
-| **SMART** | Wave 2 / Glacier| **LFP** | **3000+** | **10+ Years** |
+| | **River 3 (All)**| **LFP** | **3000+** | **10+ Years** |
+| **SMART** | Wave 2 / 3 / Glacier| **LFP** | **3000+** | **10+ Years** |
 | **PRO** | STREAM / PowerKit| **LFP** | **6000+** | **15+ Years** |
 
 > **Tech Note**: LFP (Lithium Iron Phosphate) is heavier but safer and lasts 4-5x longer than NCM. Always buy LFP used if possible.
+>
+> **Generation Differences (Chemistry, UPS & Connectivity)**:
+> *   **RIVER 2 / Max / Pro**: LFP (3000+ cycles), 2.4 GHz Wi-Fi + BLE only (no `EcoFlow_XXXX` AP mode), ~30ms EPS switchover.
+> *   **RIVER 3 (All)**: LFP (3000+ cycles), **10ms UPS** switchover.
+> *   **DELTA 2 / 2 Max / Pro**: LFP, ~30ms EPS switchover.
+> *   **DELTA 3 / 3 Plus**: LFP, **10ms UPS** switchover.
